@@ -1,0 +1,152 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url(./Fonts/Manrope-Regular.ttf);
+  font-weight: 400;
+  font-display: swap;
+}
+:root {
+  --profile-text: #30243a;
+  --profile-accent-soft: #b0a4d3;
+  --profile-primary: #45325e;
+  --profile-panel: #e6d9ec;
+  --profile-surface: #fdf9ff;
+  --profile-highlight: #ebc66d;
+  --profile-onPrimary: #ffffff;
+}
+body {
+  font-family: "Manrope", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #2d2a30;
+  min-height: 100vh;
+}
+.card {
+  width: 740px;
+  height: 462px;
+  display: flex;
+  justify-content: center;
+  background-color: var(--profile-surface);
+  border-radius: 40px;
+  position: relative;
+  gap: 24px;
+}
+.card-img {
+  margin: 24px;
+  flex-shrink: 0;
+  width: 224px;
+  height: 414px;
+  object-fit: cover;
+}
+img {
+  border-radius: 16px;
+}
+.card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-right: 24px;
+}
+.card-skills {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--profile-accent-soft);
+  padding-right: 10px;
+}
+.card-skills-2 {
+  display: flex;
+  flex-direction: column;
+  padding-left: 10px;
+}
+.container-skills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background-color: var(--profile-panel);
+  border-radius: 6px;
+  padding: 24px 24px 16px 24px;
+}
+.information {
+  background-color: var(--profile-panel);
+  border-radius: 6px;
+  padding: 24px 24px 16px 24px;
+}
+.contacts {
+  display: flex;
+  flex-direction: row;
+  background-color: var(--profile-panel);
+  border-radius: 40px;
+  width: 380px;
+  max-width: 100%;
+  min-width: 0;
+  padding-top: 3px;
+}
+
+h1 {
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--profile-text);
+}
+
+p {
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 140%;
+  letter-spacing: 0%;
+  overflow-wrap: break-word;
+}
+header p {
+  padding-top: 5px;
+}
+.contacts p {
+  text-align: left;
+  padding-left: 20px;
+  padding-top: 3px;
+}
+h2 {
+  font-size: 15px;
+}
+h3 {
+  color: var(--profile-text);
+  font-size: 15px;
+  font-weight: 550;
+}
+.card-content h2 {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 16px;
+  background-color: var(--profile-primary);
+  color: var(--profile-onPrimary);
+  border-radius: 40px;
+  width: fit-content;
+  position: relative;
+  z-index: 2;
+  top: 12px;
+  margin-bottom: -6px;
+}
+.h2-cont {
+  position: relative;
+  z-index: 1;
+  bottom: 15px;
+}
+header {
+  padding-top: 17px;
+}
+abbr {
+  background-color: var(--profile-accent-soft);
+  text-decoration: none;
+}
+code {
+  background-color: var(--profile-accent-soft);
+}
+
+svg {
+  padding-right: 7px;
+}
+/* ===== Ваши стили — ниже этой строки ===== */

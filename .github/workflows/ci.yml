@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Проверка кода
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: github.event.repository.fork == true
+    steps:
+      - name: Получить код
+        uses: actions/checkout@v4
+
+      - name: Установить Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - name: Установить зависимости
+        run: npm ci
+
+      - name: Проверить HTML и CSS (Biome)
+        run: npx biome ci --reporter=github
+
+  test:
+    name: Тесты задания
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    if: github.event.repository.fork == true
+    steps:
+      - name: Получить код
+        uses: actions/checkout@v4
+
+      - name: Установить Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - name: Установить зависимости
+        run: npm ci
+
+      - name: Установить браузер Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Запустить тесты (Playwright)
+        run: npm test
